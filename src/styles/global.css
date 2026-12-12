@@ -648,6 +648,11 @@ footer {
   letter-spacing: -0.025em;
   margin: 1.3em 0 0.5em;
 }
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25em 0;
+}
 .prose pre {
   background: var(--canvas) !important;
   font-size: 14px;

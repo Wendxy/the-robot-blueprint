@@ -1,3 +1,5 @@
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import { defineConfig } from "astro/config";
 
 // GitHub Pages supplies the deployment URL and repository prefix during the build.
@@ -7,5 +9,9 @@ export default defineConfig({
   trailingSlash: "always",
   output: "static",
   devToolbar: { enabled: false },
-  markdown: { shikiConfig: { theme: "github-light" } },
+  markdown: {
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex],
+    shikiConfig: { theme: "github-light" },
+  },
 });

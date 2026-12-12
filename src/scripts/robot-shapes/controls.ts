@@ -1,4 +1,4 @@
-export function slider(root: HTMLElement, name: string, min: number, max: number, initial: number, unit: string, onInput: (value: number) => void) {
+export function slider(root: HTMLElement, name: string, min: number, max: number, initial: number, unit: string, onInput: (value: number) => void, step = 1) {
   const label = document.createElement("label");
   label.className = "shape-slider";
   const title = document.createElement("span");
@@ -10,6 +10,7 @@ export function slider(root: HTMLElement, name: string, min: number, max: number
   input.type = "range";
   input.min = String(min);
   input.max = String(max);
+  input.step = String(step);
   input.value = String(initial);
   function updateReading() {
     reading.textContent = input.value + unit;

@@ -38,7 +38,7 @@ function crossesLabel([[ax,ay],[bx,by]]: Segment, box: LabelBox, padding: number
     Math.abs(x*dy-y*dx)<=w*Math.abs(dy)+h*Math.abs(dx);
 }
 
-function jointAnnotations(elbow: Point, tip: Point, angles: number[], two: boolean, halfWidth: number, halfHeight: number) {
+export function jointAnnotations(elbow: Point, tip: Point, angles: number[], two: boolean, halfWidth: number, halfHeight: number) {
   const upperLength = Math.hypot(...elbow);
   const lowerLength = Math.hypot(tip[0]-elbow[0],tip[1]-elbow[1]);
   const links: Segment[] = [[origin,elbow]];

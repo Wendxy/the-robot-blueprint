@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240">
+  <title>Projections of a single link</title>
+  <rect x=".5" y=".5" width="559" height="239" rx="6" fill="#f9f8ef" stroke="#cbd4c7"/>
+  <g fill="none" stroke-linejoin="round">
+    <path d="M62 174H492m-8-4 8 4-8 4M101 201V29l-4 8m4-8 4 8" stroke="#899983" stroke-width="2"/>
+    <path d="M101 174H363V70Z" fill="#e2ebdc"/>
+    <path d="M101 174H363" stroke="#4e7359" stroke-width="3"/>
+    <path d="M363 174V70" stroke="#996735" stroke-width="3" stroke-dasharray="5 4"/>
+    <path d="M351 174v-12h12M159 174a58 58 0 0 0 -4-21" stroke="#996735" stroke-width="2"/>
+    <path d="M101 174 363 70" stroke="#395342" stroke-width="13" stroke-linecap="round"/>
+    <path d="M101 174 363 70" stroke="#a8c0a6" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#e2bc8e" stroke="#395342" stroke-width="2"><circle cx="101" cy="174" r="8"/><circle cx="363" cy="70" r="5"/></g>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="17" fill="#405b48">
+    <text x="482" y="196">x</text><text x="82" y="38">y</text>
+    <text x="210" y="199">x = L cos θ</text><text x="375" y="128" fill="#845931">y = L sin θ</text>
+    <text x="222" y="112">L</text><text x="169" y="168" fill="#845931">θ</text>
+    <text x="373" y="67">(x, y)</text>
+  </g>
+</svg>

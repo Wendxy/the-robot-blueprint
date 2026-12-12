@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import NoteFigure from "../../components/NoteFigure.astro";
 import "../../styles/robot-activities.css";
+import "katex/dist/katex.min.css";
 import { formatDate, getNotes, href, type Note } from "../../lib/posts";
 
 export async function getStaticPaths() {
@@ -33,6 +34,9 @@ const { Content } = await render(note);
     }
     if (document.querySelector("[data-joint-demo]")) {
       void import("../../scripts/robot-joints");
+    }
+    if (document.querySelector("[data-kinematics-math]")) {
+      void import("../../scripts/kinematics-math");
     }
     if (document.querySelector("[data-fk-demo]")) {
       void import("../../scripts/forward-kinematics");

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 265">
+  <title>Relative and absolute angles of a two-link arm</title>
+  <rect x=".5" y=".5" width="559" height="264" rx="6" fill="#f9f8ef" stroke="#cbd4c7"/>
+  <g fill="none" stroke-width="2">
+    <path d="M63 223H309M94 235V113" stroke="#96a392"/>
+    <path d="M244 144H475M244 144l134-70" stroke="#93a18e" stroke-dasharray="5 4"/>
+    <path d="M94 223 244 144 244 38" stroke="#395342" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M94 223 244 144" stroke="#a8c0a6" stroke-width="10"/>
+    <path d="M244 144V38" stroke="#e2bc8e" stroke-width="10"/>
+    <path d="M142 223A48 48 0 0 0 136.5 201" stroke="#42694c"/>
+    <path d="M279.4 125.4A40 40 0 0 0 244 104" stroke="#996337"/>
+    <path d="M314 144A70 70 0 0 0 244 74" stroke="#42694c" stroke-dasharray="3 2"/>
+    <g fill="#e2bc8e" stroke="#395342"><circle cx="94" cy="223" r="7"/><circle cx="244" cy="144" r="7"/><circle cx="244" cy="38" r="5"/></g>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="17" fill="#405b48">
+    <text x="150" y="218">θ₁</text><text x="252" y="122" fill="#845931">θ₂</text>
+    <text x="319" y="110">φ = θ₁ + θ₂</text><text x="375" y="166">horizontal</text>
+    <text x="151" y="172">L₁</text><text x="214" y="85" fill="#845931">L₂</text>
+  </g>
+</svg>
