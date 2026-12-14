@@ -1,6 +1,6 @@
 import { jointAnnotations } from "../forward-kinematics/planar";
 import { chain, example, format, heading, pair, position, rotate, type Joint, type Point } from "./model";
-import { activity, arm, brass, green, line, matrix, origin, plot, range, screen, select, toggle } from "./view";
+import { activity, arm, brass, fitPlot, green, line, matrix, origin, plot, range, screen, select, toggle } from "./view";
 
 type Mode = "configuration" | "single" | "two" | "frames" | "product";
 
@@ -23,8 +23,9 @@ export function planar(root: HTMLElement, mode: Mode) {
   function draw() {
     const { frames, local } = chain(joints);
     const end = frames[frames.length-1], tip = position(end), elbow = position(frames[1]);
-    const reach = joints.reduce((sum,joint) => sum + joint.length, 0);
-    const scale = 100 / Math.max(3, reach);
+    root.classList.toggle("math-show-frames",showFrames);
+    const points = frames.map(position);
+    const { scale, center } = fitPlot(tracing ? points.concat(trail) : points);
     const tipPx = screen(tip,scale);
     let detail = "";
     if (mode === "single") {
@@ -33,7 +34,7 @@ export function planar(root: HTMLElement, mode: Mode) {
         line(origin,foot,green,2.5) + line(foot,tipPx,brass,2.5,true);
     }
     if (mode === "two" || mode === "single") {
-      detail += jointAnnotations(screen(elbow,scale),tipPx,joints.map(j => j.value),!!second,174,126);
+      detail += jointAnnotations(screen(elbow,scale),tipPx,joints.map(j => j.value),!!second,174,126,center);
     }
     if (tracing) {
       const previous = trail[trail.length-1];
@@ -41,7 +42,9 @@ export function planar(root: HTMLElement, mode: Mode) {
       if (trail.length > 600) trail.shift();
       detail += `<polyline points="${trail.map(p => screen(p,scale).join(",")).join(" ")}" fill="none" stroke="${brass}" stroke-width="1.5"/>`;
     }
-    ui.scene.innerHTML = plot("Planar robot arm on the base coordinate grid",scale, detail + arm(frames,scale,showFrames));
+    ui.scene.innerHTML = plot("Planar robot arm on the base coordinate grid",scale, detail + arm(frames,scale,showFrames),center);
+    if (showFrames) ui.scene.insertAdjacentHTML("beforeend",
+      '<p class="math-frame-key">Frames · 0 base, 1 elbow, 2 tool. <span><i></i>x-axis</span> <span><i></i>y-axis</span></p>');
     const angle = joints.reduce((sum,joint) => sum + joint.value, 0);
     const pose = `<strong>Tool pose</strong> · (x, y) = ${pair(tip)} · φ = ${angle}°`;
     if (mode === "frames") {

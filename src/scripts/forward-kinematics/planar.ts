@@ -38,7 +38,7 @@ function crossesLabel([[ax,ay],[bx,by]]: Segment, box: LabelBox, padding: number
     Math.abs(x*dy-y*dx)<=w*Math.abs(dy)+h*Math.abs(dx);
 }
 
-export function jointAnnotations(elbow: Point, tip: Point, angles: number[], two: boolean, halfWidth: number, halfHeight: number) {
+export function jointAnnotations(elbow: Point, tip: Point, angles: number[], two: boolean, halfWidth: number, halfHeight: number, center: Point = origin) {
   const upperLength = Math.hypot(...elbow);
   const lowerLength = Math.hypot(tip[0]-elbow[0],tip[1]-elbow[1]);
   const links: Segment[] = [[origin,elbow]];
@@ -57,7 +57,7 @@ export function jointAnnotations(elbow: Point, tip: Point, angles: number[], two
   }
   const occupied: LabelBox[] = [];
   return joints.map(({pivot,reference,bend,radius},i) => {
-    const label = `${i===0 ? "θ₁" : "θ₂"} = ${bend}°`;
+    const label = `${!two ? "θ" : i===0 ? "θ₁" : "θ₂"} = ${bend}°`;
     const bisector = (reference+bend/2)*radians;
     const arcX = pivot[0]+radius*Math.cos(bisector), arcY = pivot[1]-radius*Math.sin(bisector);
     const w = label.length*2.9+1, h = 6;
@@ -67,14 +67,14 @@ export function jointAnnotations(elbow: Point, tip: Point, angles: number[], two
         for (const offset of [0,30,-30,60,-60,90,-90,120,-120,150,-150,180]) {
           const direction = bisector+offset*radians;
           const box = {x:arcX+(gap+w)*Math.cos(direction), y:arcY-(gap+h)*Math.sin(direction), w,h};
-          if (Math.abs(box.x)+w+3>halfWidth || Math.abs(box.y)+h+3>halfHeight) continue;
+          if (Math.abs(box.x-center[0])+w+3>halfWidth || Math.abs(box.y-center[1])+h+3>halfHeight) continue;
           if (links.some(link=>crossesLabel(link,box,8))) continue;
           if (guides.some(guide=>crossesLabel(guide,box,1.5))) continue;
           if (occupied.some(b=>Math.abs(b.x-box.x)<b.w+w+3 && Math.abs(b.y-box.y)<b.h+h+3)) continue;
           return box;
         }
       }
-      return {x:0,y:(i===0 ? -1 : 1)*(halfHeight-14),w,h};
+      return {x:center[0],y:center[1]+(i===0 ? -1 : 1)*(halfHeight-14),w,h};
     }
     const box = place();
     occupied.push(box);

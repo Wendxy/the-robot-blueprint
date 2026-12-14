@@ -1,5 +1,5 @@
 import { chain, example, format, heading, pair, position, type Joint } from "./model";
-import { activity, arm, matrix, plot, range, select } from "./view";
+import { activity, arm, fitPlot, matrix, plot, range, select } from "./view";
 
 export function compareJoints(root: HTMLElement) {
   const ui = activity(root);
@@ -7,11 +7,12 @@ export function compareJoints(root: HTMLElement) {
   const slide: Joint = { type:"P", length:0, value:2 };
   function draw() {
     const prismatic: Joint[] = [{...revolute[0],length:0}, slide];
-    ui.scene.innerHTML = '<div class="joint-pair">' + [revolute,prismatic].map((joints,i) => {
-      const { local,frames } = chain(joints);
+    const arms = [revolute,prismatic].map(chain);
+    const { scale, center } = fitPlot(arms.flatMap(({frames}) => frames.map(position)),90);
+    ui.scene.innerHTML = '<div class="joint-pair">' + arms.map(({local,frames},i) => {
       const end = frames[2], title = i ? "RP · telescoping arm" : "2R · hinged arm";
       return `<div class="joint-card"><h4>${title}</h4>
-        ${plot(title,30,arm(frames,30,false,i ? "RP" : "RR"))}
+        ${plot(title,scale,arm(frames,scale,false,i ? "RP" : "RR"),center)}
         ${matrix("Second joint transform",local[1])}
         <p>Tool ${pair(position(end))} · φ = ${format(heading(end))}°</p></div>`;
     }).join("") + '</div>';
@@ -62,12 +63,11 @@ export function builder(root: HTMLElement) {
   }
   function draw() {
     const { local,frames } = chain(joints);
-    const reach = joints.reduce((sum,j) => sum + j.length + (j.type === "P" ? j.value : 0),0);
-    const scale = 99 / Math.max(2,reach);
+    const { scale, center } = fitPlot(frames.map(position));
     const frame = frames[selected+1], tip = frames[joints.length];
     ui.scene.innerHTML = plot("Custom robot with the selected joint endpoint marked",scale,
       arm(frames,scale,false,joints.map(j => j.type).join("")) +
-      `<circle cx="${frame[0][2]*scale}" cy="${-frame[1][2]*scale}" r="10" stroke="#96612d" stroke-width="2" stroke-dasharray="3 2" fill="none"/>`);
+      `<circle cx="${frame[0][2]*scale}" cy="${-frame[1][2]*scale}" r="10" stroke="#96612d" stroke-width="2" stroke-dasharray="3 2" fill="none"/>`,center);
     ui.result.innerHTML = `<div class="math-matrices">${matrix(`Joint ${selected+1} · local`,local[selected])}
       ${matrix(`Base to frame ${selected+1}`,frame)}</div>
       <p><strong>Final tool pose</strong> · ${pair(position(tip))} · φ = ${format(heading(tip))}°</p>`;

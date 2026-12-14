@@ -72,7 +72,7 @@ For now, the important thing is that we provide the joint configuration as input
 
 <section class="robot-activity shapes-activity math-activity" id="math-configuration" aria-labelledby="math-configuration-title">
   <h3 id="math-configuration-title">Joint Space vs. Cartesian Space</h3>
-  <p class="activity-hint">Move either joint and compare the two input angles with the position and heading of the gripper.</p>
+  <p class="activity-hint">Move either joint and compare the two input angles with the gripper’s pose. The dot at the gripper mount marks the position used in the calculation.</p>
   <div data-kinematics-math="configuration"></div>
   <noscript>At joint angles of 30° and 60°, the tool is at (1.732, 2) and points straight up.</noscript>
 </section>
@@ -352,7 +352,7 @@ For our two-link robot, we might define:
 
 <section class="robot-activity shapes-activity math-activity" id="math-frames" aria-labelledby="math-frames-title">
   <h3 id="math-frames-title">Coordinate Frame Explorer</h3>
-  <p class="activity-hint">Choose the base, elbow or tool as your reference. Follow the numbered axes as you turn the joints.</p>
+  <p class="activity-hint">Choose the base, elbow or tool as your reference. Follow the numbered frame origins as you turn the joints.</p>
   <div data-kinematics-math="frames"></div>
   <noscript>In the worked example the tool is at (1.732, 2) in the base frame, (0.5, 0.866) in the elbow frame and (0, 0) in its own frame.</noscript>
 </section>

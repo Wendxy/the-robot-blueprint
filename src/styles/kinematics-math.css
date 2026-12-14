@@ -37,3 +37,12 @@
   :is([data-kinematics-math="configuration"], [data-kinematics-math="single"]) .fk-readout { align-self: start; }
 }
 .math-options:empty, .math-activity .fk-readout:empty { display: none; }
+.math-frame-tag rect { fill: #f9f8ef; stroke: #8b9b86; }
+.math-frame-tag text { font: 650 11px var(--sans); fill: #395342; }
+.math-frame-key { margin: -4px 0 10px; font-size: 13px; color: var(--forest); }
+.math-frame-key span { white-space: nowrap; }
+.math-frame-key i { display: inline-block; width: 14px; height: 3px; margin: 0 4px 3px 7px; background: #42694c; }
+.math-frame-key span:last-child i { background: #996337; }
+/* With frame tags on the diagram, the sliders carry the joint-angle labels. */
+.math-show-frames .fk-joint-angle text { display: none; }
+[data-kinematics-math="joints"] .math-matrix caption { white-space: nowrap; }
